@@ -4,7 +4,7 @@ Personal portfolio website for **Vivek Sarvaiya**, a full-stack engineer based i
 
 ## Tech Stack
 
-- **Framework:** Next.js 16 (App Router) + React 19
+- **Framework:** Next.js 16 (App Router, static export) + React 19
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS v4 + shadcn/ui
 - **Animation:** Motion (Framer Motion) + Lenis smooth scroll
@@ -16,8 +16,8 @@ Personal portfolio website for **Vivek Sarvaiya**, a full-stack engineer based i
 Requires **Node.js 20.9+**.
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
@@ -26,12 +26,13 @@ Open [http://localhost:3000](http://localhost:3000).
 
 | Command | Description |
 | --- | --- |
-| `npm run dev` | Start the development server |
-| `npm run build` | Create a production build |
-| `npm run start` | Run the production build locally |
-| `npm run lint` | Run ESLint |
-| `npm run lint:fix` | Run ESLint with auto-fixes |
-| `npm run typecheck` | Run the TypeScript compiler without emitting files |
+| `pnpm dev` | Start the development server |
+| `pnpm build` | Build the static site into `out/` |
+| `pnpm lint` | Run ESLint |
+| `pnpm lint:fix` | Run ESLint with auto-fixes |
+| `pnpm typecheck` | Run the TypeScript compiler without emitting files |
+
+`npm run <script>` works too if you prefer npm.
 
 ## Project Structure
 
@@ -73,7 +74,7 @@ Project screenshots and company/education logos live in `public/`.
 Copy `.env.example` to `.env.local` and fill in as needed:
 
 ```bash
-NEXT_PUBLIC_SITE_URL=https://viveksarvaiya.vercel.app
+NEXT_PUBLIC_SITE_URL=https://viveksarvaiya.netlify.app
 NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=
 ```
 
@@ -83,20 +84,25 @@ NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=
 
 ## Deployment
 
-The site is designed for Vercel (or any Node.js host):
+The site is a **static export** (`output: "export"` in `next.config.mjs`). `pnpm build` writes the deployable site to `out/`.
 
 1. Set `NEXT_PUBLIC_SITE_URL` to the production domain.
-2. Run `npm run build` to verify the production build.
-3. Deploy and submit `https://<your-domain>/sitemap.xml` in Google Search Console.
+2. Run `pnpm build` and verify `out/` contains `index.html`, `sitemap.xml`, `robots.txt`, and `manifest.webmanifest`.
+3. Deploy the contents of `out/` to any static host (Netlify, Cloudflare Pages, GitHub Pages, S3…). For Netlify Drop, drag the `out/` folder itself — its contents become the site root.
+4. Submit `https://<your-domain>/sitemap.xml` in Google Search Console.
+
+Because static export does not run a Node server, `headers()` in `next.config.mjs` does not apply. Security headers are provided by `public/_headers`, which Netlify and Cloudflare Pages read automatically from the deployed output (including Netlify Drop). The OG/Twitter image routes are emitted as extensionless files, so `_headers` also sets their `Content-Type` to `image/png`.
+
+Configure the same headers in your host's dashboard if you use another provider. If you switch back to a server build, remove `output: "export"` and delete `public/_headers` as needed.
 
 ## Pre-Production Checklist
 
 Run the following before deploying:
 
 ```bash
-npm run lint
-npm run typecheck
-npm run build
+pnpm lint
+pnpm typecheck
+pnpm build
 ```
 
 Then verify `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, `/opengraph-image`, and `/twitter-image` on the deployed domain.

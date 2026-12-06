@@ -1,0 +1,20 @@
+# Security headers for static hosts that support the `_headers` convention
+# (Netlify, Cloudflare Pages). Read automatically from the deployed output;
+# configure the same headers in your host's dashboard if it uses another mechanism.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), browsing-topics=()
+  X-DNS-Prefetch-Control: on
+  X-Permitted-Cross-Domain-Policies: none
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://cdn.jsdelivr.net https://www.vectorlogo.zone; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://www.vectorlogo.zone; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; manifest-src 'self'; worker-src 'self' blob:
+
+/opengraph-image
+  Content-Type: image/png
+
+/twitter-image
+  Content-Type: image/png

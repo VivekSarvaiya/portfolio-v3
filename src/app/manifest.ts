@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 
 import { DATA } from "@/data/resume";
 
+export const dynamic = "force-static";
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: `${DATA.name} — ${DATA.jobTitle}`,

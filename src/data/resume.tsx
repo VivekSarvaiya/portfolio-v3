@@ -8,7 +8,7 @@ export const DATA = {
   email: "sarvaiyavivek0309@gmail.com",
   url:
     process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
-    "https://viveksarvaiya.vercel.app/",
+    "https://viveksarvaiya.netlify.app/",
   location: "Surat, India",
   locationLink: "https://www.google.com/maps/place/Surat",
   description:

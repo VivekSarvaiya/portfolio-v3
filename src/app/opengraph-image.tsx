@@ -6,6 +6,7 @@ import { ImageResponse } from "next/og";
 import { DATA } from "@/data/resume";
 
 export const runtime = "nodejs";
+export const dynamic = "force-static";
 
 export const alt = DATA.name;
 export const size = {
