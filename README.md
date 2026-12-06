@@ -1,4 +1,4 @@
-# Vivek Sarvaiya — Portfolio
+# Vivek Sarvaiya — [Portfolio](https://viveksarvaiya.netlify.app/)
 
 Personal portfolio website for **Vivek Sarvaiya**, a full-stack engineer based in Surat, India.
 
